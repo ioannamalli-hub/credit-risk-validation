@@ -1,0 +1,24 @@
+segment,loans,gini,predicted_pd,observed_dr
+grade = A,70099,0.201,0.061,0.054
+grade = B,91668,0.16,0.093,0.119
+grade = C,77363,0.137,0.139,0.194
+grade = D,32685,0.122,0.201,0.262
+grade = E,9433,0.095,0.262,0.328
+grade = F,1360,0.116,0.38,0.424
+verification_status = Not Verified,83199,0.367,0.095,0.113
+verification_status = Source Verified,119134,0.341,0.119,0.147
+verification_status = Verified,80520,0.34,0.138,0.188
+home_ownership = MORTGAGE,129695,0.376,0.097,0.12
+home_ownership = OWN,31772,0.328,0.124,0.158
+home_ownership = RENT,121385,0.33,0.137,0.176
+purpose = car,2766,0.393,0.1,0.133
+purpose = credit_card,70607,0.382,0.096,0.122
+purpose = debt_consolidation,160894,0.352,0.125,0.157
+purpose = home_improvement,17143,0.367,0.103,0.135
+purpose = house,1003,0.312,0.18,0.215
+purpose = major_purchase,5338,0.385,0.11,0.144
+purpose = medical,3143,0.35,0.138,0.178
+purpose = moving,2060,0.324,0.155,0.203
+purpose = other,15409,0.329,0.13,0.169
+purpose = small_business,2421,0.232,0.217,0.229
+purpose = vacation,2069,0.307,0.123,0.163

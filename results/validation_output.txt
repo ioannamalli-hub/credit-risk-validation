@@ -1,0 +1,77 @@
+1. DATA QUALITY
+Loans: 589315 | duplicates: 0
+Missing values:
+ emp_length    35313
+dti               2
+revol_util      298
+dtype: int64
+Income > 1M: 103
+Revolving utilisation > 100%: 2199
+DTI > 60: 10
+Default rate by employment length missing: {0: 0.136, 1: 0.205}
+Default rate by verification: {'Not Verified': 0.116, 'Source Verified': 0.143, 'Verified': 0.164}
+
+2. DISCRIMINATION
+dev 2012-2014: loans=306462  AUC=0.667  Gini=0.333  KS=0.244
+oot 2015: loans=282853  AUC=0.683  Gini=0.366  KS=0.270
+OOT Gini 95% interval: [0.362 0.371]
+Gini by issue year:
+  2012: Gini=0.280  predicted PD=0.130  observed=0.136
+  2013: Gini=0.338  predicted PD=0.137  observed=0.123
+  2014: Gini=0.349  predicted PD=0.130  observed=0.137
+  2015: Gini=0.366  predicted PD=0.117  observed=0.149
+
+3. CALIBRATION (OOT 2015)
+           loans  defaults  predicted_pd  observed_dr  p_value       result
+grade_pd                                                                   
+G1         25114       968        0.0416       0.0385   0.9932  PD too high
+G2        113835     10140        0.0744       0.0891   0.0000   PD too low
+G3         75672     12808        0.1225       0.1693   0.0000   PD too low
+G4         37526      8699        0.1718       0.2318   0.0000   PD too low
+G5         24973      7323        0.2369       0.2932   0.0000   PD too low
+G6          4583      1604        0.3354       0.3500   0.0187   PD too low
+G7          1150       506        0.4621       0.4400   0.9333           OK
+Portfolio OOT: predicted 0.1174 observed 0.1487
+
+4. STABILITY (PSI dev vs OOT)
+Model grades: 0.0592
+int_rate: 0.2021
+log_income: 0.0041
+dti: 0.0279
+revol_util: 0.0244
+loan_amnt: 0.0088
+grade: 0.0173
+purpose: 0.0027
+home_ownership: 0.0049
+verification_status: 0.0696
+
+5. SEGMENTS (OOT 2015)
+                              segment  loans  gini  predicted_pd  observed_dr
+                            grade = A  70099 0.201         0.061        0.054
+                            grade = B  91668 0.160         0.093        0.119
+                            grade = C  77363 0.137         0.139        0.194
+                            grade = D  32685 0.122         0.201        0.262
+                            grade = E   9433 0.095         0.262        0.328
+                            grade = F   1360 0.116         0.380        0.424
+   verification_status = Not Verified  83199 0.367         0.095        0.113
+verification_status = Source Verified 119134 0.341         0.119        0.147
+       verification_status = Verified  80520 0.340         0.138        0.188
+            home_ownership = MORTGAGE 129695 0.376         0.097        0.120
+                 home_ownership = OWN  31772 0.328         0.124        0.158
+                home_ownership = RENT 121385 0.330         0.137        0.176
+                        purpose = car   2766 0.393         0.100        0.133
+                purpose = credit_card  70607 0.382         0.096        0.122
+         purpose = debt_consolidation 160894 0.352         0.125        0.157
+           purpose = home_improvement  17143 0.367         0.103        0.135
+                      purpose = house   1003 0.312         0.180        0.215
+             purpose = major_purchase   5338 0.385         0.110        0.144
+                    purpose = medical   3143 0.350         0.138        0.178
+                     purpose = moving   2060 0.324         0.155        0.203
+                      purpose = other  15409 0.329         0.130        0.169
+             purpose = small_business   2421 0.232         0.217        0.229
+                   purpose = vacation   2069 0.307         0.123        0.163
+
+6. CHALLENGER WITHOUT int_rate (OOT 2015)
+Gini with int_rate:    0.366
+Gini without int_rate: 0.247
+Gini of int_rate alone: 0.357
