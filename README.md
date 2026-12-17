@@ -1,3 +1,5 @@
+![Credit risk model validation](assets/banner_scissors.png)
+
 # Credit risk model validation: PD model for consumer loans
 
 A practice validation of a probability-of-default (PD) model, done the way a bank's model validation team would.
